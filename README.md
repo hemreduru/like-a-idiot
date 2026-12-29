@@ -93,4 +93,8 @@ A 98% score would look lovely next to the button that charged someone twice.
 
 **Who's the idiot?** Whoever hid the most important action behind three dots and then scheduled onboarding to explain the dots. Sometimes that's me.
 
+## Find the skill
+
+[skills.sh](https://www.skills.sh/hemreduru/like-a-idiot/like-a-idiot) · [Agent-Skills.md](https://agent-skills.md/skills/hemreduru/like-a-idiot/like-a-idiot) · [Awesome Skills](https://www.awesomeskills.dev/en/skill/like-a-idiot-like-a-idiot) · [askill](https://askill.sh/skills/gh/hemreduru/like-a-idiot/@like-a-idiot)
+
 [Skill instructions](skills/like-a-idiot/SKILL.md) · [MIT license](LICENSE) · Built by [@hemreduru](https://github.com/hemreduru)

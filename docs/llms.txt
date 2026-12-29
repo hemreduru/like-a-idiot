@@ -1,0 +1,13 @@
+# like-a-idiot
+
+> An MIT-licensed UI usability review skill by hemreduru. Give an AI coding agent a task and a screenshot, code or a test build. The result is a task-level verdict, evidence, minimal fixes and concrete retests.
+
+Use it before a product demo or release. The eight core checks cover understanding, starting, finishing, targeting, predicting, verifying, correcting and resuming. Mark behavior that lacks evidence as unverified. A screenshot cannot prove a real person completed a task.
+
+## Primary sources
+
+- [Skill instructions](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/SKILL.md)
+- [Complete 60-question usability checklist](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/references/checklist.md)
+- [Worked example with a fictional appointment change](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/references/example.md)
+- [Repository and installation options](https://github.com/hemreduru/like-a-idiot)
+- [Interactive checklist with Markdown export](https://hemreduru.github.io/like-a-idiot/)
