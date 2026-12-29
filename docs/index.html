@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI simplicity checklist · 60 UX audit questions | like-a-idiot</title>
+<meta name="description" content="Run a free pre-demo usability audit with 60 UI checks and eight critical tasks. Test forms, navigation, mobile layouts and recovery. Export your findings to Markdown.">
+<link rel="canonical" href="https://hemreduru.github.io/like-a-idiot/">
+<meta property="og:image" content="https://hemreduru.github.io/like-a-idiot/cover.png">
+<meta property="og:title" content="like-a-idiot · A UI audit for humans in a hurry">
+<meta property="og:description" content="Your user has a job. Why did you give them a side quest?">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#171712;font:17px/1.45 Arial,sans-serif}main,nav{max-width:920px;margin:auto;padding:0 20px}header{background:#ffdd53;border-bottom:2px solid}nav,section,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding-block:17px;font-weight:bold}nav strong{font:900 24px/1 'Arial Black',Arial;letter-spacing:-1.6px}a{color:inherit;text-underline-offset:3px}h1{font-size:clamp(34px,6vw,57px);letter-spacing:-.05em;line-height:1.04;margin:36px 0 12px}p{margin:8px 0 20px;max-width:760px}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #878781;padding:10px 12px;border-radius:8px;max-width:100%}input{width:100%;margin:5px 0 18px;font-weight:normal}button,select,summary{cursor:pointer}button{border:2px solid;font-weight:bold}button:first-child{background:#171712;color:white;border-color:#171712}section{flex-wrap:wrap;padding:16px;background:white;border:2px solid #171712;border-radius:12px;box-shadow:3px 4px #171712;margin-bottom:12px}#state{font-size:22px;letter-spacing:-.6px}#stats,#keep,small,footer{font-size:15px;color:#48483e}#keep{display:block;margin-bottom:25px}details{background:#fff;margin-bottom:12px;border:1px solid #c0c0b9;overflow:hidden;border-radius:10px}summary{font-size:19px;font-weight:bold;padding:16px}summary span{float:right;font:16px/1.7 monospace}details[open] summary{background:#ffed9f}article{padding:16px;border-top:1px solid #e4e3dc}.row label{flex:1}.row strong{font:700 15px monospace;margin-right:8px;color:#545447}select{font-size:16px;min-height:44px;width:154px}select[data-tone=Pass],section[data-tone=Ready]{background:#ceefce}select[data-tone=Fail],select[data-tone=Blocker],section[data-tone=Hold]{background:#ffd3c3}textarea{width:100%;height:4.7em;font-size:16px;margin-top:8px}article button{border:0;font:15px Arial;padding:4px 0;text-decoration:underline;color:#47473e}footer{margin:26px 0 50px;flex-wrap:wrap}.tools{gap:8px;flex-wrap:wrap}a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #174ad4;outline-offset:1px}summary:focus-visible{outline-offset:-4px}
+@media(max-width:620px){.row{display:block}.row label{display:block}select{margin-top:12px;width:100%}nav{font-size:15px}main,nav{padding-inline:14px}summary{font-size:17px}summary span{font-size:14px}button{font-size:16px}.tools{width:100%}.tools button:first-child{flex:1}nav strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><nav><strong>like-a-idiot</strong><a href="https://github.com/hemreduru/like-a-idiot">Get the skill ↗</a></nav></header>
+<main>
+<h1>Can they do it without you?</h1>
+<p>Give someone a goal. If you have to say “just click,” you’ve found something to fix.</p>
+<label><b>What’s the task?</b><input id="task" placeholder="Reschedule Lee’s visit" autocomplete="off"></label>
+<section id="status">
+<div role="status"><strong id="state">Needs verification</strong><div id="stats"></div></div>
+<div class="tools"><button id="export">Export Markdown</button><button id="reset">Reset</button></div>
+</section>
+<span id="keep">Progress stays in this browser. Omit sensitive details on shared devices.</span>
+<p>A failed gate puts the demo on hold. Mark lost work, wrong actions, blocked tasks and surprise charges as <b>Blocker</b>. Use <b>N/A</b> when a check doesn’t apply.</p>
+<noscript>Enable JavaScript for the interactive audit or use the <a href="https://github.com/hemreduru/like-a-idiot/blob/main/skills/like-a-idiot/references/checklist.md">Markdown checklist</a>.</noscript>
+<div id="items"></div>
+<footer><span>60 checks · 8 demo gates · MIT</span><a href="https://github.com/hemreduru/like-a-idiot/blob/main/skills/like-a-idiot/references/example.md">Read a sample audit ↗</a></footer>
+</main>
+<script>
+const groups = [
+  [
+    "The main job",
+    [
+      "Can a first-time user explain what this screen is for in their own words?",
+      "Can they find the first step without a hint?",
+      "Can they finish the most common task without coaching?",
+      "Can they tell which person, record or account they are about to change?",
+      "Can they predict what will change, including effects elsewhere, before committing?",
+      "Can they tell the task is done even if they missed the notification?",
+      "Can they safely correct a mistake without asking for help?",
+      "Can they come back after an interruption and pick up where they left off?"
+    ]
+  ],
+  [
+    "Navigation",
+    [
+      "Can this role find everyday tasks in the main navigation?",
+      "Do rarely used settings stay out of the daily path?",
+      "Does this role see only the choices relevant to its work?",
+      "Does the heading or selected menu item show where the user is?",
+      "Does the same action keep its name and a predictable location across screens?",
+      "Does returning from a detail view preserve search, page and scroll position?"
+    ]
+  ],
+  [
+    "First glance and language",
+    [
+      "Does the eye land on the information needed for the next decision?",
+      "Can the user pick out the main action among the alternatives?",
+      "Do spacing and headings make related items and separate groups obvious?",
+      "Would the target user use these words when asking a colleague for help?",
+      "Does the button name the outcome, such as “Save address” or “Send invoice”?",
+      "Can the user focus without competing decoration, movement or repeated instructions?"
+    ]
+  ],
+  [
+    "Repeated work",
+    [
+      "Can the user start the frequent task directly?",
+      "Can they finish routine work without redundant dialogs and confirmations?",
+      "Does the starting view match the usual task and respect the user's saved choices?",
+      "Does the flow ask for each piece of information just once?",
+      "Can the user inspect or edit related details without losing their place?",
+      "After finishing one item, can they start the next one without rebuilding context?"
+    ]
+  ],
+  [
+    "Forms and choices",
+    [
+      "Does every required field serve a real need at this point?",
+      "Can the user finish with all optional fields blank?",
+      "Does the form prefill reliable values the system already knows and allow corrections where safe?",
+      "Do field labels stay visible after typing starts?",
+      "Are units, accepted formats and precision clear for dates, money and quantities?",
+      "Can the user type to narrow a long list of choices?"
+    ]
+  ],
+  [
+    "Search and lists",
+    [
+      "Can people find a record by the names, identifiers and common spellings they actually know?",
+      "Does the initial order suit the task, such as recent changes or alphabetical lookup?",
+      "Are the most useful filters immediately visible without crowding the list?",
+      "Can the user spot and clear every active filter, including ones set earlier?",
+      "Do rows show enough information to tell similar records apart?",
+      "Does a selection across pages keep the intended items and show the total selected?"
+    ]
+  ],
+  [
+    "Summaries and numbers",
+    [
+      "Does the summary answer the user's main question at a glance?",
+      "Can the user tell which period, group or record each number covers?",
+      "Is a combined total visually distinct from an individual value?",
+      "Can the user distinguish zero, unknown, still loading and failed to load?",
+      "Is the summary short, with supporting detail one action away?",
+      "Can users read key chart values without hovering or distinguishing colors?"
+    ]
+  ],
+  [
+    "Mistakes and trust",
+    [
+      "Can the user distinguish unsaved changes, saving, saved and failed at a glance?",
+      "Does a rapid second click or tap leave exactly one intended result?",
+      "Does each invalid field explain what to fix and how to fix it nearby?",
+      "Does the form preserve valid entries after an error?",
+      "After a connection failure, can the user tell what was saved and what to do next?",
+      "Before a hard-to-reverse action, can the user see the affected records and consequences?"
+    ]
+  ],
+  [
+    "Mobile and accessibility",
+    [
+      "Can the main task fit the smallest supported screen without sideways scrolling?",
+      "Can the user tap the intended control without hitting its neighbor?",
+      "With the phone keyboard open, can the user reach the active field and next action?",
+      "With text at twice its usual size, are labels readable and controls usable?",
+      "Can a keyboard user finish the task with a visible focus indicator throughout?",
+      "Is critical information high contrast and available without color or hover alone?"
+    ]
+  ],
+  [
+    "Dress rehearsal",
+    [
+      "Does an empty screen tell a first-time user how to start?",
+      "Does the layout still make sense with many records, long names and large amounts?",
+      "On a slow connection, can the user tell that work is underway and avoid retrying?",
+      "Has a fresh user completed the previously coached steps unaided after the fix?"
+    ]
+  ]
+];
+const key = 'like-a-idiot.v1', byId = id => document.getElementById(id);
+let data = {};
+try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+const task = byId('task'), state = byId('state'), wrap = byId('items');
+const checks = [], marks = ['Unverified','Pass','Fail','Blocker','N/A'];
+task.value = data.task || '';
+function make(tag,parent,text) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+for (const [title,questions] of groups) {
+  const group = make('details',wrap);
+  group.open = !checks.length;
+  const summary = make('summary',group,title);
+  make('span',summary);
+  for (const question of questions) {
+    const index = String(checks.length+1).padStart(2,'0');
+    const card = make('article',group), row = make('div',card);
+    row.className = 'row';
+    const label = make('label',row);
+    label.htmlFor = 'check'+index;
+    make('strong',label,index);
+    label.append(question);
+    const select = make('select',row);
+    select.id = label.htmlFor;
+    for (const mark of marks) make('option',select,mark);
+    select.value = marks.includes(data[index]) ? data[index] : marks[0];
+    const toggle = make('button',card,'Add evidence');
+    const note = make('textarea',card);
+    note.id = 'note'+index;
+    note.placeholder = 'What happened? What would fix it? How will you retest?';
+    note.setAttribute('aria-label','Evidence for check '+index);
+    note.value = data[note.id] || '';
+    toggle.setAttribute('aria-controls',note.id);
+    function notes(show) {
+      note.hidden = !show;
+      toggle.textContent = show ? 'Hide evidence' : note.value ? 'Show evidence' : 'Add evidence';
+      toggle.setAttribute('aria-expanded',String(show));
+    }
+    notes(!!note.value);
+    toggle.onclick = () => { notes(note.hidden); if (!note.hidden) note.focus(); };
+    checks.push({index,question,select,note});
+  }
+}
+function update(event) {
+  const results = checks.map(c => {
+    c.select.dataset.tone = c.select.value;
+    return c.select.value;
+  });
+  const gates = results.slice(0,8);
+  const hold = results.includes('Blocker') || gates.includes('Fail');
+  const unknown = gates.includes('Unverified') || !gates.includes('Pass');
+  state.textContent = hold ? 'Hold' : unknown ? 'Needs verification' : 'Ready for demo';
+  byId('status').dataset.tone = state.textContent.split(' ')[0];
+  const count = a => a.filter(v => v !== 'Unverified').length;
+  byId('stats').textContent = count(gates)+'/8 gates reviewed · '+count(results)+'/60 checks reviewed';
+  for (const group of wrap.children) {
+    const values = Array.from(group.querySelectorAll('select'),s=>s.value);
+    group.querySelector('span').textContent = count(values)+'/'+values.length;
+  }
+  if (event) {
+    data = {task:task.value};
+    for (const {index,select,note} of checks) {
+      data[index] = select.value;
+      data[note.id] = note.value;
+    }
+    try { localStorage.setItem(key,JSON.stringify(data)); }
+    catch { byId('keep').textContent = 'Browser storage unavailable. Export before closing.'; }
+  }
+}
+document.addEventListener('input',update);
+update();
+byId('reset').onclick = () => {
+  if (!confirm('Clear this task, all 60 answers and their notes?')) return;
+  for (const {select,note} of checks) {select.value = marks[0]; note.value='';}
+  task.value = '';
+  update(true);
+  location.reload();
+};
+byId('export').onclick = () => {
+  const lines = ['# UI simplicity audit',task.value || 'Untitled task','**'+state.textContent+'** · '+byId('stats').textContent];
+  for (const {index,question,select,note} of checks) {
+    lines.push('**'+index+' · '+select.value+'** '+question+(note.value ? '\n\n> '+note.value.replaceAll('\n','\n> ') : ''));
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
+  link.download = 'ui-audit.md';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</body>
+</html>
