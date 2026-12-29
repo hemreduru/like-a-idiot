@@ -4,9 +4,9 @@
 
 **like-a-idiot** is an open-source usability review skill for Claude Code, Codex, Cursor and other [Agent Skills](https://agentskills.io/specification) tools. Give it a screenshot, code or a working app and a task. It finds where a first-time user might get stuck, suggests the smallest fix and tells you how to test it.
 
-Your save confirmation lasted two seconds. The phone call lasted three. Congratulations on the second invoice.
+“It’s obvious once I explain it” has a small problem in the second half.
 
-[**Try the interactive checklist**](https://hemreduru.github.io/like-a-idiot/) · [Read all 60 checks](skills/like-a-idiot/references/checklist.md) · [See a sample audit](skills/like-a-idiot/references/example.md) · [Download the skill](https://github.com/hemreduru/like-a-idiot/releases/latest/download/like-a-idiot.zip)
+[**Try the interactive checklist**](https://hemreduru.github.io/like-a-idiot/) · [Read all 60 checks](skills/like-a-idiot/references/checklist.md) · [Read a booking audit](skills/like-a-idiot/references/example.md) · [Download the skill](https://github.com/hemreduru/like-a-idiot/releases/latest/download/like-a-idiot.zip)
 
 ## Install
 
@@ -41,19 +41,30 @@ See the [Claude Code marketplace guide](https://code.claude.com/docs/en/plugins/
 
 </details>
 
-## Try it before the client does
+## The phone call test
+
+The confirmation lasted two seconds. The phone call lasted three. Congratulations, Maya has two copies of the invoice.
+
+<a href="https://hemreduru.github.io/like-a-idiot/phone-call.html">
+  <picture>
+    <source media="(max-width: 700px)" srcset="docs/before-after-mobile.png">
+    <img src="docs/before-after.png" alt="Before, invoice 1042 still says Saved and offers Send invoice. After, a receipt shows the recipient and time. View sent email opens a copy without resending it.">
+  </picture>
+</a>
+
+**[Try both versions →](https://hemreduru.github.io/like-a-idiot/phone-call.html)** Can you check whether Maya was emailed without sending her another copy? The demo keeps count. No real emails go out.
+
+### Try the same audit on your app
 
 ```text
-Use like-a-idiot on the attached booking screen. A receptionist needs to
-move Lee’s Friday visit to Monday and tell Lee once. What could go wrong?
-Separate what you can see from what needs a live test. Review only.
+Use like-a-idiot to review our invoice flow. I clicked Send, took a call
+and missed the notification. How can I tell who was emailed and when?
+Flag any step that could send a duplicate. Review only.
 ```
 
-![Before, three ambiguous buttons compete. After, the user can save and notify Lee or save only, with the result visible.](docs/before-after.png)
+**Check 06 · Verify completion.** “Saved” tells you the invoice exists. It says nothing about the email. Keep the confirmed send time and recipient on the invoice. Make viewing a copy the easiest next step.
 
-**Example finding** · In a fictional trial, “Update” moved the visit without contacting Lee. The receptionist thought Lee had been told. **Hold the demo.** Rename the choices “Save and notify Lee” and “Save only.” Then use a test inbox to verify one message on the first path and none on the second. Keep the result visible when the receptionist returns.
-
-With just the screenshot, the verdict would be **Needs verification**. A PNG has never successfully emailed Lee.
+**Retest** · Send once to a test inbox, miss the notification, then reopen the invoice. Ask a first-time user to check the recipient and time. The inbox should still contain exactly one message.
 
 ## How does it decide whether the UI is ready?
 

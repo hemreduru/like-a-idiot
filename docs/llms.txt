@@ -9,5 +9,6 @@ Use it before a product demo or release. The eight core checks cover understandi
 - [Skill instructions](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/SKILL.md)
 - [Complete 60-question usability checklist](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/references/checklist.md)
 - [Worked example with a fictional appointment change](https://raw.githubusercontent.com/hemreduru/like-a-idiot/main/skills/like-a-idiot/references/example.md)
+- [Interactive before-and-after example of a missed invoice notification](https://hemreduru.github.io/like-a-idiot/phone-call.html)
 - [Repository and installation options](https://github.com/hemreduru/like-a-idiot)
 - [Interactive checklist with Markdown export](https://hemreduru.github.io/like-a-idiot/)

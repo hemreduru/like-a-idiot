@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did I send that invoice? · like-a-idiot</title>
+<meta name="description" content="Try a before-and-after UX example. Miss a two-second notification and see how a lasting receipt prevents accidental repeat sends.">
+<meta property="og:image" content="https://hemreduru.github.io/like-a-idiot/before-after.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191a16;--paper:#f8f6ec;--yellow:#ffdd53}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.45 Arial,sans-serif}
+nav,main{max-width:1160px;margin:auto}
+header{background:var(--yellow);border-bottom:2px solid}
+nav,.row,.actions,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:15px 38px;font-weight:bold}
+nav a:first-child{font:900 24px/1.35 'Arial Black',Arial;text-decoration:none;letter-spacing:-1.6px}
+a{color:inherit;text-underline-offset:3px}
+#comparison{padding:26px 38px 35px;background:var(--paper)}
+.intro{display:flex;align-items:center;justify-content:space-between;position:relative;margin:0 0 24px}
+.kicker,.stamp{font:bold 17px/1.1 'Courier New',monospace;letter-spacing:1.4px}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker:before{content:'';display:block;width:28px;height:7px;background:var(--ink)}
+h1{font:900 clamp(34px,5.3vw,64px)/1.07 'Arial Black',Arial;letter-spacing:-.048em;margin:10px 0}
+.intro p{font:italic 26px/1.25 Georgia,serif;letter-spacing:-.65px;margin:0}
+.phone{width:26%;flex-shrink:0;align-self:center;overflow:visible}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.panel{padding:20px 22px 23px;border:2px solid;border-radius:20px;background:#ffb097;box-shadow:4px 5px 0 var(--ink);display:flex;flex-direction:column;min-width:0}
+.new{background:#a6e4c1}
+.stamp{display:inline-flex;align-items:center;gap:9px}
+.stamp svg{height:25px;width:25px}
+.meta{padding:0 0 16px}
+.meta b{font-size:19px;letter-spacing:-.55px}
+.invoice{border-radius:13px;border:1.5px solid var(--ink);background:white;position:relative;overflow:hidden;padding:24px;flex:1;display:flex;flex-direction:column}
+h2{font-size:26px;margin:0;font-weight:700;letter-spacing:-1px}
+.pill{display:flex;align-items:center;font-size:16px;gap:5px;font-weight:600;background:#eff0f2;color:#555964;padding:5px 10px;border-radius:7px}
+.pill svg{width:18px;height:18px}
+.address{font-size:18px;color:#565862;margin-top:3px;overflow-wrap:anywhere}
+.total{border-top:1px solid #dfe0de;margin-top:17px;padding-top:16px;font-size:19px}
+.total b{font-size:25px;letter-spacing:-.8px}
+.feedback{min-height:84px;display:flex;align-items:center;gap:13px;border:1px solid #dfe1e4;border-radius:11px;padding:12px 15px;margin:19px 0;background:#f7f8fa;color:#535862}
+.feedback b,.feedback span{display:block}
+.feedback b{font-size:20px;letter-spacing:-.55px;line-height:1.3}
+.feedback span{font-size:17px;overflow-wrap:anywhere}
+.feedback svg{height:29px;width:29px;flex-shrink:0}
+.receipt{color:#14563c;background:#e4f7ed;border-color:#94d9b8}
+.receipt b{font-size:22px}
+.actions{margin-top:auto}
+button{color:inherit;font:700 18px/1.25 Arial;cursor:pointer;background:transparent;padding:13px 15px;border:1.5px solid #babcbd;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px}
+button svg{width:22px;height:22px}
+button:hover{background:#f4f4ef}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #285ee8;outline-offset:3px}
+.primary{color:white;background:var(--ink);border-color:var(--ink)}
+.primary:hover{background:#373933}
+.wide{flex:1}
+.quiet{font-size:16px;color:#50535a;border-color:transparent;padding-inline:5px}
+.toast{position:absolute;background:var(--ink);color:#fff;padding:12px 18px;border-radius:9px;font-weight:bold;bottom:94px;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 2px 6px #0002}
+.test{margin:2px 38px 38px;display:flex;align-items:center;gap:24px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:22px}
+.test strong{font-size:23px;letter-spacing:-.8px}
+.test p{margin:3px 0 0;font-size:17px;max-width:650px}
+#count{font-weight:bold;font-size:18px}
+#reset{flex-shrink:0;background:var(--yellow);border:2px solid}
+#reset:hover{background:#ffe881}
+dialog{background:white;color:var(--ink);width:min(440px,92vw);border:2px solid;border-radius:16px;padding:24px;box-shadow:4px 5px var(--ink)}
+dialog::backdrop{background:#1116}
+dialog p{overflow-wrap:anywhere}
+dialog .actions{justify-content:flex-end;flex-wrap:wrap}
+[hidden]{display:none}
+@media(max-width:1020px){
+  .panel{padding:16px}.invoice{padding:17px}.meta b{font-size:16px}
+  .panels{gap:20px}.actions{gap:6px}button{font-size:16px;padding-inline:9px}
+  .feedback{padding:10px;gap:10px}.feedback span{font-size:16px}
+  .intro p{font-size:22px}
+}
+@media(max-width:820px){
+  main{max-width:570px}#comparison{padding:24px 18px}
+  .panels{grid-template-columns:1fr;gap:20px}nav{padding:14px 18px;font-size:15px}
+  nav a:first-child{font-size:21px}.intro{margin-bottom:20px}
+  h1{font-size:clamp(28px,7vw,39px);max-width:68%;margin:12px 0 6px}
+  .phone{position:absolute;width:30%;top:-4px;right:0}
+  .intro p{font-size:20px}.kicker,.stamp{font-size:14px}
+  .meta{padding-bottom:12px}.meta b{font-size:16px}
+  .test{margin:2px 18px 22px;display:block}#reset{margin-top:16px}
+  h2{font-size:22px}.address{font-size:16px}
+  .feedback{margin:14px 0;min-height:76px}.feedback b,.receipt b{font-size:18px}
+  .total{margin-top:13px;padding-top:12px;font-size:16px}.total b{font-size:21px}
+}
+@media(max-width:415px){
+  h1{font-size:clamp(28px,8vw,32px)}.phone{width:31%;top:10px}
+  .intro p{font-size:18px}.meta b{font-size:14px}
+  .panel{padding:14px 12px}.invoice{padding:14px}
+  .actions{flex-wrap:wrap}.quiet{font-size:15px}.actions button{min-height:44px}
+  .feedback span,.pill{font-size:14px}.feedback svg{width:24px}
+  .stamp{gap:6px}.stamp svg{width:20px}
+}
+@media(max-width:359px){
+  .meta{flex-wrap:wrap;gap:5px}.actions button{width:100%;flex:auto}
+  .row{flex-wrap:wrap;gap:5px}.pill{padding:4px 6px}h2{font-size:19px}
+  nav{font-size:14px}.phone{width:27%;top:22px}
+}
+</style>
+</head>
+<body>
+<header><nav><a href="https://github.com/hemreduru/like-a-idiot">like-a-idiot</a><a href="./">Run the checklist ↗</a></nav></header>
+<main>
+<section id="comparison" aria-labelledby="title">
+  <div class="intro">
+    <div>
+      <div class="kicker">THE PHONE CALL TEST</div>
+      <h1 id="title">Did I send that invoice?</h1>
+      <p>You hit Send. Your phone rang. You missed the notification.</p>
+    </div>
+    <svg class="phone" viewBox="0 0 285 157" fill="none" stroke="#191a16" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true">
+      <path d="M91 109C65 136 30 88 17 121s44 32 41 13-21-5-13 6 35 17 67-6"/>
+      <ellipse cx="176" cy="139" rx="76" ry="7" stroke="none" fill="#191a16"/>
+      <g transform="rotate(-7 158 89)">
+        <path d="M108 74Q98 90 83 118Q77 137 97 137H214Q232 137 224 118L203 71Z" fill="#191a16"/>
+        <path d="M110 57V38H124L127 54H185L189 38H202V58L225 116Q230 129 214 129H94Q77 128 84 114Z" fill="#ffda48"/>
+        <path d="M99 81C93 86 83 82 79 75L68 55Q57 33 97 21Q160 3 214 21Q251 32 242 55L231 78Q228 84 219 80L187 65Q181 61 184 54L190 43Q153 33 121 43L128 56Q130 63 121 69Z" fill="#ffda48"/>
+        <path d="M76 69L120 49M189 49L236 69M98 31Q119 23 147 22" stroke-width="4"/>
+        <path d="M82 79l41-19m67 0 39 19" stroke-width="7"/>
+        <ellipse cx="155" cy="94" rx="37" ry="29" fill="#fffdf5"/>
+        <ellipse cx="155" cy="94" rx="16" ry="12" fill="#ffda48" stroke-width="3"/>
+        <path d="M157 72h.1M171 75h.1M181 83h.1M184 94h.1M129 104h.1M126 93h.1M130 83h.1M141 76h.1M141 112h.1M155 115h.1" stroke-width="7"/>
+        <path d="M170 100l18 11" stroke-width="6"/>
+      </g>
+      <path d="M42 35l-19-9M50 20 39 7M38 52l-22 2M253 28l16-12M257 46l22-2M257 63l17 9" stroke-width="5"/>
+    </svg>
+  </div>
+  <div class="panels">
+    <article class="panel" aria-label="Before">
+      <div class="meta"><span class="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#191a16"/><path d="M8 8l8 8M8 16l8-8" stroke="#ffb097" stroke-width="2.5" stroke-linecap="round"/></svg>BEFORE</span><b id="before-note">“I’ll click it again.”</b></div>
+      <div class="invoice">
+        <div class="row"><h2>Invoice #1042</h2><span class="pill">Saved</span></div>
+        <div class="address">Maya Chen</div>
+        <div class="row total">Amount due <b>$1,200.00</b></div>
+        <div class="feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <div><b>Email invoice</b><span>maya@example.com</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary wide" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l19 9-19 9 4-9zm4 9h15"/></svg>Send invoice</button>
+        </div>
+        <div role="status" id="toast" class="toast" hidden>Invoice sent</div>
+      </div>
+    </article>
+    <article class="panel new" aria-label="After">
+      <div class="meta"><span class="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#191a16"/><path d="m6.5 12 4 4 7-8" fill="none" stroke="#a6e4c1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>AFTER</span><b id="after-note">“Yep. At 10:42.”</b></div>
+      <div class="invoice">
+        <div class="row"><h2>Invoice #1042</h2></div>
+        <div class="address">Maya Chen</div>
+        <div class="row total">Amount due <b>$1,200.00</b></div>
+        <div class="feedback receipt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m6.5 12 4 4 7-8" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/></svg>
+          <div><b id="last">Sent at 10:42 AM</b><span>To maya@example.com</span></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="view" class="wide">View sent email</button>
+          <button type="button" id="again" class="quiet">Send again…</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="test" aria-label="Simulation controls">
+  <div>
+    <strong>Try both versions.</strong>
+    <p>Each starts with one email sent. Check the invoice without sending Maya another copy. No real emails are sent.</p>
+    <p id="count" aria-live="polite"></p>
+  </div>
+  <button type="button" id="reset">Reset demo</button>
+</section>
+<dialog id="message" aria-labelledby="heading">
+  <h2 id="heading"></h2>
+  <p id="detail"></p>
+  <div class="actions">
+    <button type="button" id="close" autofocus>Close</button>
+    <button type="button" id="confirm" class="primary">Send another copy</button>
+  </div>
+</dialog>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let before = 1, after = 1, timer;
+function lastTime() {
+  const time = new Date(Date.UTC(2026,0,1,10,42+after-1));
+  return time.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'UTC'});
+}
+const modal = el('message');
+function update() {
+  el('count').textContent = 'Copies sent · Before '+before+' / After '+after;
+  el('before-note').textContent = before === 1 ? '“I’ll click it again.”' : before+' copies sent';
+  el('after-note').textContent = after === 1 ? '“Yep. At 10:42.”' : after+' copies sent';
+  el('last').textContent = (after === 1 ? 'Sent at ' : 'Last sent at ')+lastTime();
+}
+function show(confirming) {
+  el('heading').textContent = confirming ? 'Send another copy?' : 'Invoice #1042 · $1,200.00';
+  const delivery = after === 1 ? 'Sent to maya@example.com at 10:42 AM.' : after+' copies sent to maya@example.com. Last sent at '+lastTime()+'.';
+  el('detail').textContent = delivery + (confirming ? ' Maya will receive another email with the same invoice.' : ' Hi Maya, your invoice for the studio rental is attached. Thanks!');
+  el('confirm').hidden = !confirming;
+  el('close').textContent = confirming ? 'Cancel' : 'Close';
+  modal.showModal();
+}
+el('send').onclick = () => {
+  before++;
+  update();
+  clearTimeout(timer);
+  el('toast').hidden = false;
+  timer = setTimeout(()=>{el('toast').hidden = true;},2000);
+};
+el('view').onclick = () => show(false);
+el('again').onclick = () => show(true);
+el('close').onclick = () => modal.close();
+el('confirm').onclick = () => {
+  if (!modal.open || el('confirm').hidden) return;
+  modal.close();
+  after++;
+  update();
+};
+el('reset').onclick = () => {
+  before = after = 1;
+  clearTimeout(timer);
+  el('toast').hidden = true;
+  update();
+};
+update();
+</script>
+</body>
+</html>
