@@ -1,0 +1,16 @@
+{
+  "name": "like-a-idiot",
+  "description": "UI simplicity audits for busy people, with a checklist and worked example.",
+  "owner": {
+    "name": "hemreduru",
+    "url": "https://github.com/hemreduru"
+  },
+  "plugins": [
+    {
+      "name": "like-a-idiot",
+      "description": "A 60-check UI/UX audit for busy people. Find where users stall, lose work or click twice before your next client demo.",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}

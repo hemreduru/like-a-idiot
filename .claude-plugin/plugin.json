@@ -1,0 +1,19 @@
+{
+  "name": "like-a-idiot",
+  "version": "1.0.0",
+  "description": "A 60-check UI/UX audit for busy people. Find where users stall, lose work or click twice before your next client demo.",
+  "author": {
+    "name": "hemreduru",
+    "url": "https://github.com/hemreduru"
+  },
+  "homepage": "https://github.com/hemreduru/like-a-idiot",
+  "repository": "https://github.com/hemreduru/like-a-idiot",
+  "license": "MIT",
+  "keywords": [
+    "ux-audit",
+    "usability-testing",
+    "ui-design",
+    "accessibility",
+    "product-design"
+  ]
+}

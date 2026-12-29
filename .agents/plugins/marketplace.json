@@ -1,0 +1,21 @@
+{
+  "name": "like-a-idiot",
+  "interface": {
+    "displayName": "like-a-idiot"
+  },
+  "plugins": [
+    {
+      "name": "like-a-idiot",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hemreduru/like-a-idiot.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
